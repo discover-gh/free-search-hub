@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Search Hub</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body { padding: 20px; }
+        .service { margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Free Search Hub</h1>
+    <input type="text" id="searchBox" class="form-control" placeholder="Search services...">
+    <div id="serviceList" class="mt-3"></div>
+</div>
+
+<script>
+    const services = [
+        'Weather Information',
+        'News Search',
+        'Movie Database',
+        'Recipe Finder',
+        'Book Search',
+        'Flight Information'
+    ];
+
+    const serviceList = document.getElementById('serviceList');
+
+    function displayServices(filteredServices) {
+        serviceList.innerHTML = filteredServices.map(service => `<div class=\"service alert alert-info\">${service}</div>`).join('');
+    }
+
+    document.getElementById('searchBox').addEventListener('input', function() {
+        const query = this.value.toLowerCase();
+        const filteredServices = services.filter(service => service.toLowerCase().includes(query));
+        displayServices(filteredServices);
+    });
+
+    window.onload = () => displayServices(services);
+</script>
+
+</body>
+</html>
